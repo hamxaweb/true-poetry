@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>True Poetry — Hamza</title>
+  <style>
+    :root{
+      --bg:#071024; --card:#0f1724; --muted:#9fb0c9; --text:#e6f0fb;
+    }
+    body{
+      margin:0; padding:28px; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Nastaliq Urdu", serif;
+      background: linear-gradient(180deg, #021025, #071024); color:var(--text);
+      -webkit-font-smoothing:antialiased;
+    }
+    .container{max-width:900px; margin:0 auto}
+    header{ text-align:center; margin-bottom:18px }
+    h1{font-size:34px; margin:0}
+    p.lead{color:var(--muted); margin-top:6px}
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px; padding:18px; margin-bottom:14px; box-shadow: 0 6px 18px rgba(2,6,23,0.6);
+    }
+    h2{margin:0; font-size:22px}
+    .meta{color:var(--muted); margin-top:6px; font-size:13px}
+    pre.poem{white-space:pre-wrap; font-size:18px; line-height:1.8; margin-top:10px; direction:rtl; text-align: right}
+    .controls{display:flex; gap:10px; justify-content:center; margin-top:12px}
+    button{padding:10px 14px; border-radius:10px; border:1px solid rgba(255,255,255,0.06); background:transparent; color:var(--text); cursor:pointer}
+    footer{margin-top:26px; text-align:center; color:var(--muted); font-size:13px}
+    @media (max-width:640px){
+      h1{font-size:24px}
+      pre.poem{font-size:16px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>True Poetry</h1>
+      <p class="lead">Hamza ki choti si shayari collection — Click karo aur copy karlo.</p>
+    </header>
+
+    <main id="poems">
+      <article class="card" onclick="copyPoem(0)" role="button" tabindex="0">
+        <h2>چاندنی رات</h2>
+        <div class="meta">— Hamza</div>
+        <pre class="poem">چاندنی رات میں خاموشی سی تھی
+تیری یادوں نے دل کو چھو لیا
+خاموشی بولی جب تیری بات ہوئی
+اور دل نے پھر تجھے پکارا</pre>
+        <div class="meta" style="margin-top:8px">Click to copy</div>
+      </article>
+
+      <article class="card" onclick="copyPoem(1)" role="button" tabindex="0">
+        <h2>آنسو</h2>
+        <div class="meta">— Hamza</div>
+        <pre class="poem">کبھی جو آنکھ بھر کے آنسو گرائے
+تو معلوم ہوا یہ درد کتنا گہرا ہے
+پھر مسکرا کے میں نے کہا — چلو
+نئی صبح کا انتظار کریں</pre>
+        <div class="meta" style="margin-top:8px">Click to copy</div>
+      </article>
+
+      <article class="card" onclick="copyPoem(2)" role="button" tabindex="0">
+        <h2>نیا منظر</h2>
+        <div class="meta">— Hamza</div>
+        <pre class="poem">ایک نیا منظر، ایک نئی صبح
+دل میں امید، آنکھوں میں روشنی
+خوابوں کے پتّے جھُما رہے ہیں
+چلو پھر سے بنائیں زندگی</pre>
+        <div class="meta" style="margin-top:8px">Click to copy</div>
+      </article>
+    </main>
+
+    <div class="controls">
+      <button onclick="downloadHTML()">Download as HTML</button>
+      <button onclick="alert('To publish: use Netlify (drag & drop) or GitHub Pages. Main guide kar dunga.')">How to publish</button>
+    </div>
+
+    <footer>Made with ❤️ — True Poetry by Hamza</footer>
+  </div>
+
+  <script>
+    const poems = [
+      {
+        title: "چاندنی رات",
+        author: "Hamza",
+        text: `چاندنی رات میں خاموشی سی تھی
+تیری یادوں نے دل کو چھو لیا
+خاموشی بولی جب تیری بات ہوئی
+اور دل نے پھر تجھے پکارا`
+      },
+      {
+        title: "آنسو",
+        author: "Hamza",
+        text: `کبھی جو آنکھ بھر کے آنسو گرائے
+تو معلوم ہوا یہ درد کتنا گہرا ہے
+پھر مسکرا کے میں نے کہا — چلو
+نئی صبح کا انتظار کریں`
+      },
+      {
+        title: "نیا منظر",
+        author: "Hamza",
+        text: `ایک نیا منظر، ایک نئی صبح
+دل میں امید، آنکھوں میں روشنی
+خوابوں کے پتّے جھُما رہے ہیں
+چلو پھر سے بنائیں زندگی`
+      }
+    ];
+
+    function copyPoem(i){
+      const p = poems[i];
+      const text = `${p.title} — ${p.author}\n\n${p.text}`;
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(()=> {
+          alert('Poem copied to clipboard!');
+        }, ()=> { fallbackCopy(text); });
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text){
+      const el = document.createElement('textarea');
+      el.value = text;
+      document.body.appendChild(el);
+      el.select();
+      try { document.execCommand('copy'); alert('Poem copied to clipboard!'); } catch(e){ alert('Copy failed — please select and copy manually.'); }
+      document.body.removeChild(el);
+    }
+
+    function downloadHTML(){
+      const html = document.documentElement.outerHTML;
+      const blob = new Blob([html], {type: 'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+  </script>
+</body>
+</html>
